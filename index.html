@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#00c896">
+<meta name="description" content="KURA — The African student super app. Connect, learn, grow. By Sematech Developers.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="KURA">
+<title>KURA — Student Life Network</title>
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+
+<div id="app">
+
+  <!-- ============================================================
+       AUTH — LOGIN
+       ============================================================ -->
+  <div id="screen-login" class="screen active" style="display:flex">
+    <div class="auth-screen" style="display:flex;flex:1">
+      <div class="auth-bg"></div>
+      <div style="position:relative;z-index:1">
+        <div class="auth-logo">KURA</div>
+        <div class="auth-tagline">Your student life, unified.<br>By Sematech Developers</div>
+        <div class="input-group">
+          <label class="input-label">University Email</label>
+          <div class="input-icon-wrap">
+            <span class="input-icon">✉</span>
+            <input id="login-email" type="email" class="input" placeholder="student@university.ac.ug">
+          </div>
+        </div>
+        <div class="input-group">
+          <label class="input-label">Password</label>
+          <div class="input-icon-wrap">
+            <span class="input-icon">🔒</span>
+            <input id="login-password" type="password" class="input" placeholder="Enter your password">
+          </div>
+        </div>
+        <div style="text-align:right;margin-bottom:20px">
+          <a href="#" style="font-size:0.875rem;color:var(--text-muted)">Forgot password?</a>
+        </div>
+        <button class="btn btn-primary btn-full btn-lg" onclick="handleLogin()">Sign In</button>
+        <div style="text-align:center;margin:20px 0;color:var(--text-muted);font-size:0.875rem">or</div>
+        <button class="btn btn-outline btn-full btn-lg" onclick="handleSignup()">Create Account</button>
+        <p style="text-align:center;margin-top:20px;font-size:0.75rem;color:var(--text-muted)">
+          Use any email to demo • Any password works
+        </p>
+      </div>
+      <div style="position:relative;z-index:1;margin-top:auto;padding-top:32px">
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;text-align:center">
+          <div>
+            <div style="font-family:'Syne',sans-serif;font-size:1.5rem;font-weight:800;color:var(--green)">15K+</div>
+            <div class="text-xs text-muted">Students</div>
+          </div>
+          <div>
+            <div style="font-family:'Syne',sans-serif;font-size:1.5rem;font-weight:800;color:var(--orange)">24</div>
+            <div class="text-xs text-muted">Universities</div>
+          </div>
+          <div>
+            <div style="font-family:'Syne',sans-serif;font-size:1.5rem;font-weight:800;color:var(--purple)">5</div>
+            <div class="text-xs text-muted">Countries</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       ONBOARDING
+       ============================================================ -->
+  <div id="screen-onboarding" class="screen" style="display:none;background:var(--bg-base)">
+    <div class="auth-screen" style="display:flex;flex:1;padding:24px">
+      <div class="auth-bg"></div>
+      <div style="position:relative;z-index:1;flex:1;display:flex;flex-direction:column">
+        <div class="step-dots" style="justify-content:flex-start;margin-bottom:32px">
+          <div class="step-dot active"></div>
+          <div class="step-dot"></div>
+          <div class="step-dot"></div>
+        </div>
+
+        <!-- Step 1 -->
+        <div id="onboarding-1" class="onboarding-step" style="display:flex;flex-direction:column;flex:1">
+          <h1 style="margin-bottom:12px">What's your name?</h1>
+          <p style="margin-bottom:24px">Let's set up your KURA profile</p>
+          <div class="input-group">
+            <label class="input-label">Full Name</label>
+            <input type="text" class="input" placeholder="e.g. Amara Nakato">
+          </div>
+          <div class="input-group">
+            <label class="input-label">Username</label>
+            <div class="input-icon-wrap">
+              <span class="input-icon" style="font-size:0.875rem">@</span>
+              <input type="text" class="input" placeholder="amara_nakato">
+            </div>
+          </div>
+          <button class="btn btn-primary btn-full btn-lg" style="margin-top:auto" onclick="handleOnboarding(1)">Continue →</button>
+        </div>
+
+        <!-- Step 2 -->
+        <div id="onboarding-2" class="onboarding-step" style="display:none;flex-direction:column;flex:1">
+          <h1 style="margin-bottom:12px">Your University</h1>
+          <p style="margin-bottom:24px">Connect with your campus community</p>
+          <div class="input-group">
+            <label class="input-label">University</label>
+            <select class="input">
+              <option value="">Select university...</option>
+              <option>Makerere University</option>
+              <option>Kyambogo University</option>
+              <option>Nkumba University</option>
+              <option>Gulu University</option>
+              <option>Mbarara University (MUST)</option>
+              <option>University of Nairobi</option>
+              <option>Kenyatta University</option>
+              <option>Strathmore University</option>
+              <option>University of Dar es Salaam</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="input-group">
+            <label class="input-label">Course / Programme</label>
+            <input type="text" class="input" placeholder="e.g. Computer Science">
+          </div>
+          <div class="input-group">
+            <label class="input-label">Year of Study</label>
+            <select class="input">
+              <option>Year 1</option><option>Year 2</option><option>Year 3</option>
+              <option>Year 4</option><option>Year 5+</option><option>Postgraduate</option>
+            </select>
+          </div>
+          <button class="btn btn-primary btn-full btn-lg" style="margin-top:auto" onclick="handleOnboarding(2)">Continue →</button>
+        </div>
+
+        <!-- Step 3 -->
+        <div id="onboarding-3" class="onboarding-step" style="display:none;flex-direction:column;flex:1;text-align:center;align-items:center;justify-content:center">
+          <div style="font-size:4rem;margin-bottom:16px">🎉</div>
+          <h1 style="margin-bottom:12px">You're in!</h1>
+          <p style="margin-bottom:32px;color:var(--text-secondary)">Your KURA profile is ready. Join thousands of students across East Africa.</p>
+          <div style="width:100%;display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:32px">
+            <div class="card" style="padding:14px;text-align:center">
+              <div style="font-size:1.5rem;margin-bottom:4px">💬</div>
+              <div style="font-size:0.8125rem;font-weight:600">Connect</div>
+            </div>
+            <div class="card" style="padding:14px;text-align:center">
+              <div style="font-size:1.5rem;margin-bottom:4px">📚</div>
+              <div style="font-size:0.8125rem;font-weight:600">Study</div>
+            </div>
+            <div class="card" style="padding:14px;text-align:center">
+              <div style="font-size:1.5rem;margin-bottom:4px">🎯</div>
+              <div style="font-size:0.8125rem;font-weight:600">Opportunities</div>
+            </div>
+            <div class="card" style="padding:14px;text-align:center">
+              <div style="font-size:1.5rem;margin-bottom:4px">🏆</div>
+              <div style="font-size:0.8125rem;font-weight:600">Compete</div>
+            </div>
+          </div>
+          <button class="btn btn-primary btn-full btn-lg" onclick="handleOnboarding(3)">Enter KURA →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       MAIN APP WRAPPER (all screens below share bottom nav)
+       ============================================================ -->
+
+  <!-- ===== FEED ===== -->
+  <div id="screen-feed" class="screen">
+    <header class="app-header">
+      <div class="header-logo">KU<span>RA</span></div>
+      <div class="header-actions">
+        <button class="btn btn-icon btn-ghost" onclick="navigate('notifs')" style="position:relative">
+          🔔
+          <span id="notif-badge" class="nav-badge" style="display:none">0</span>
+        </button>
+        <button class="btn btn-icon btn-ghost" onclick="navigate('messages')">💬</button>
+      </div>
+    </header>
+    <div class="chips">
+      <div class="chip active" data-filter="all" data-context="feed">🌍 All</div>
+      <div class="chip" data-filter="my-uni" data-context="feed">🏫 My University</div>
+      <div class="chip" data-filter="cross" data-context="feed">🌐 Cross-University</div>
+    </div>
+    <div id="feed-posts" class="overflow-scroll"></div>
+    <button class="fab" onclick="openModal('compose-modal')" title="Create Post">✏</button>
+  </div>
+
+  <!-- ===== EXPLORE ===== -->
+  <div id="screen-explore" class="screen">
+    <header class="app-header">
+      <h3>Discover Students</h3>
+      <button class="btn btn-icon btn-ghost" onclick="navigate('notifs')">🔔</button>
+    </header>
+    <div class="search-bar">
+      <div class="input-icon-wrap">
+        <span class="input-icon">🔍</span>
+        <input type="search" class="input" placeholder="Search students by name or course..." data-search="explore">
+      </div>
+    </div>
+    <div class="chips">
+      <div class="chip active">All Students</div>
+      <div class="chip">My University</div>
+      <div class="chip">CS</div>
+      <div class="chip">Medicine</div>
+      <div class="chip">Law</div>
+      <div class="chip">Engineering</div>
+    </div>
+    <div id="explore-users" class="p-16 overflow-scroll"></div>
+
+    <!-- User Profile Detail View -->
+    <div id="user-profile-view" class="detail-view">
+      <div class="detail-header">
+        <button class="btn btn-icon btn-ghost btn-icon-sm" onclick="closeDetailView('user-profile-view')">←</button>
+        <h4>Profile</h4>
+        <button class="btn btn-icon btn-ghost btn-icon-sm" onclick="toast('Profile shared!')">⬆</button>
+      </div>
+      <div id="user-profile-content" class="overflow-scroll"></div>
+    </div>
+  </div>
+
+  <!-- ===== ASK ===== -->
+  <div id="screen-ask" class="screen">
+    <header class="app-header">
+      <h3>AskKURA</h3>
+      <button class="btn btn-primary btn-sm" onclick="openModal('ask-modal')">Ask +</button>
+    </header>
+    <div class="search-bar">
+      <div class="input-icon-wrap">
+        <span class="input-icon">🔍</span>
+        <input type="search" class="input" placeholder="Search questions..." data-search="ask">
+      </div>
+    </div>
+    <div class="chips">
+      <div class="chip active" data-filter="all" data-context="ask">All</div>
+      <div class="chip" data-filter="Computer Science" data-context="ask">CS</div>
+      <div class="chip" data-filter="Medicine" data-context="ask">Medicine</div>
+      <div class="chip" data-filter="Law" data-context="ask">Law</div>
+      <div class="chip" data-filter="Engineering" data-context="ask">Engineering</div>
+      <div class="chip" data-filter="Mathematics" data-context="ask">Maths</div>
+    </div>
+    <div id="ask-questions" class="overflow-scroll"></div>
+
+    <!-- Question Detail View -->
+    <div id="question-detail-view" class="detail-view">
+      <div class="detail-header">
+        <button class="btn btn-icon btn-ghost btn-icon-sm" onclick="closeDetailView('question-detail-view')">←</button>
+        <h4 style="flex:1">Question</h4>
+      </div>
+      <div id="question-detail-content" class="overflow-scroll"></div>
+    </div>
+  </div>
+
+  <!-- ===== TRIBES ===== -->
+  <div id="screen-tribes" class="screen">
+    <header class="app-header">
+      <h3>Study Tribes</h3>
+      <button class="btn btn-primary btn-sm" onclick="openModal('create-tribe-modal')">Create +</button>
+    </header>
+    <div class="chips">
+      <div class="chip active">All Tribes</div>
+      <div class="chip">My Tribes</div>
+      <div class="chip">Cross-University</div>
+      <div class="chip">CS</div>
+      <div class="chip">Medicine</div>
+      <div class="chip">Law</div>
+    </div>
+    <div id="tribes-list" class="p-16 overflow-scroll"></div>
+
+    <!-- Tribe Detail View -->
+    <div id="tribe-detail-view" class="detail-view">
+      <div class="detail-header">
+        <button class="btn btn-icon btn-ghost btn-icon-sm" onclick="closeDetailView('tribe-detail-view')">←</button>
+        <h4>Tribe Details</h4>
+      </div>
+      <div id="tribe-detail-content" class="overflow-scroll"></div>
+    </div>
+  </div>
+
+  <!-- ===== MARKETPLACE ===== -->
+  <div id="screen-market" class="screen">
+    <header class="app-header">
+      <h3>Marketplace</h3>
+      <button class="btn btn-primary btn-sm" onclick="openModal('sell-modal')">Sell +</button>
+    </header>
+    <div class="search-bar">
+      <div class="input-icon-wrap">
+        <span class="input-icon">🔍</span>
+        <input type="search" class="input" placeholder="Search textbooks, notes, tutoring..." data-search="market">
+      </div>
+    </div>
+    <div class="chips">
+      <div class="chip active" data-filter="all" data-context="market">All</div>
+      <div class="chip" data-filter="textbooks" data-context="market">📚 Textbooks</div>
+      <div class="chip" data-filter="notes" data-context="market">📝 Notes</div>
+      <div class="chip" data-filter="equipment" data-context="market">🛠 Equipment</div>
+      <div class="chip" data-filter="tutoring" data-context="market">🎓 Tutoring</div>
+    </div>
+    <div id="market-listings" class="p-16 overflow-scroll"></div>
+
+    <!-- Listing Modal -->
+    <div id="listing-modal" class="modal-backdrop">
+      <div class="modal">
+        <div class="modal-handle"></div>
+        <div class="modal-header">
+          <h4>Listing Details</h4>
+          <button class="btn btn-icon btn-ghost btn-icon-sm" onclick="closeModal('listing-modal')">✕</button>
+        </div>
+        <div class="modal-body" id="listing-modal-content"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== OPPORTUNITIES ===== -->
+  <div id="screen-opps" class="screen">
+    <header class="app-header">
+      <h3>Pathfinder</h3>
+      <button class="btn btn-icon btn-ghost" onclick="toast('Filter saved!')">⚙</button>
+    </header>
+    <div class="chips">
+      <div class="chip active" data-filter="all" data-context="opps">All</div>
+      <div class="chip" data-filter="scholarship" data-context="opps">🎓 Scholarships</div>
+      <div class="chip" data-filter="internship" data-context="opps">💼 Internships</div>
+      <div class="chip" data-filter="grant" data-context="opps">💰 Grants</div>
+      <div class="chip" data-filter="competition" data-context="opps">🏆 Competitions</div>
+    </div>
+    <div id="opps-list" class="p-16 overflow-scroll"></div>
+
+    <!-- Opp Detail View -->
+    <div id="opp-detail-view" class="detail-view">
+      <div class="detail-header">
+        <button class="btn btn-icon btn-ghost btn-icon-sm" onclick="closeDetailView('opp-detail-view')">←</button>
+        <h4>Opportunity</h4>
+        <button class="btn btn-icon btn-ghost btn-icon-sm" onclick="toast('Shared!')">⬆</button>
+      </div>
+      <div id="opp-detail-content" class="overflow-scroll"></div>
+    </div>
+  </div>
+
+  <!-- ===== EVENTS ===== -->
+  <div id="screen-events" class="screen">
+    <header class="app-header">
+      <h3>Events</h3>
+      <button class="btn btn-primary btn-sm" onclick="openModal('create-event-modal')">Post +</button>
+    </header>
+    <div class="chips">
+      <div class="chip active">Upcoming</div>
+      <div class="chip">My University</div>
+      <div class="chip">Tech</div>
+      <div class="chip">Academic</div>
+      <div class="chip">Career</div>
+      <div class="chip">Social</div>
+    </div>
+    <div id="events-list" class="p-16 overflow-scroll"></div>
+  </div>
+
+  <!-- ===== ARENA ===== -->
+  <div id="screen-arena" class="screen">
+    <header class="app-header">
+      <h3>🏆 Arena</h3>
+      <div id="arena-countdown" class="text-xs text-muted"></div>
+    </header>
+    <div style="padding:16px;background:linear-gradient(135deg,#0d2b1f,#0a1628);margin-bottom:0">
+      <div style="text-align:center;padding:16px 0">
+        <div style="font-size:0.75rem;font-weight:700;letter-spacing:1px;color:var(--green);margin-bottom:4px">WEEKLY CHALLENGE</div>
+        <h2 style="margin-bottom:4px">General Knowledge Battle</h2>
+        <div class="text-sm text-secondary">12 universities · 1,240 students competing</div>
+        <button class="btn btn-primary btn-lg" style="margin-top:16px" onclick="startQuiz()">🎮 Join Battle</button>
+      </div>
+    </div>
+    <div class="section-header"><div class="section-title">🏅 University Leaderboard</div></div>
+    <div id="arena-leaderboard"></div>
+    <div style="padding:16px">
+      <div class="section-title mb-12">Other Competitions</div>
+      <div class="card mb-8" style="padding:14px;cursor:pointer" onclick="toast('Joining CS Challenge...')">
+        <div class="flex items-center gap-12">
+          <div style="font-size:2rem">💻</div>
+          <div style="flex:1">
+            <h4>CS Coding Challenge — Week 8</h4>
+            <div class="text-sm text-muted">340 participants · 8 universities</div>
+          </div>
+          <button class="btn btn-outline btn-sm">Join</button>
+        </div>
+      </div>
+      <div class="card mb-8" style="padding:14px;cursor:pointer" onclick="toast('Joining Debate Battle...')">
+        <div class="flex items-center gap-12">
+          <div style="font-size:2rem">🎤</div>
+          <div style="flex:1">
+            <h4>Inter-University Debate Battle</h4>
+            <div class="text-sm text-muted">Starts in 3 days · Sign up now</div>
+          </div>
+          <button class="btn btn-primary btn-sm">Sign Up</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== THE WALL ===== -->
+  <div id="screen-wall" class="screen">
+    <header class="app-header">
+      <h3>The Wall</h3>
+      <button class="btn btn-primary btn-sm" onclick="openModal('wall-post-modal')">Share +</button>
+    </header>
+    <div style="padding:12px 16px;background:rgba(168,85,247,0.08);border-bottom:1px solid rgba(168,85,247,0.2)">
+      <div class="text-xs" style="color:var(--purple);font-weight:600;margin-bottom:2px">🛡 SAFE SPACE</div>
+      <div class="text-xs text-muted">Anonymous sharing · Peer-moderated · You are not alone</div>
+    </div>
+    <div id="wall-posts" class="overflow-scroll"></div>
+    <button class="fab" style="background:var(--purple);box-shadow:0 4px 20px rgba(168,85,247,0.3)" onclick="openModal('wall-post-modal')">✏</button>
+  </div>
+
+  <!-- ===== DEALS ===== -->
+  <div id="screen-deals" class="screen">
+    <header class="app-header">
+      <h3>Student Deals</h3>
+      <button class="btn btn-primary btn-sm" onclick="openModal('add-deal-modal')">Add +</button>
+    </header>
+    <div class="chips">
+      <div class="chip active">All</div>
+      <div class="chip">Food</div>
+      <div class="chip">Transport</div>
+      <div class="chip">Services</div>
+      <div class="chip">Shopping</div>
+    </div>
+    <div id="deals-list" class="p-16 overflow-scroll"></div>
+  </div>
+
+  <!-- ===== PAST PAPERS ===== -->
+  <div id="screen-papers" class="screen">
+    <header class="app-header">
+      <h3>Past Papers</h3>
+      <button class="btn btn-primary btn-sm" onclick="openModal('upload-paper-modal')">Upload +</button>
+    </header>
+    <div class="search-bar">
+      <div class="input-icon-wrap">
+        <span class="input-icon">🔍</span>
+        <input type="search" class="input" placeholder="Search by subject or university...">
+      </div>
+    </div>
+    <div class="chips">
+      <div class="chip active">All</div>
+      <div class="chip">CS</div>
+      <div class="chip">Law</div>
+      <div class="chip">Medicine</div>
+      <div class="chip">Engineering</div>
+      <div class="chip">Business</div>
+    </div>
+    <div id="papers-list" class="p-16 overflow-scroll"></div>
+  </div>
+
+  <!-- ===== TIMETABLE ===== -->
+  <div id="screen-timetable" class="screen">
+    <header class="app-header">
+      <button class="btn btn-icon btn-ghost btn-icon-sm" onclick="navigate('profile')">←</button>
+      <h3>My Timetable</h3>
+      <button class="btn btn-primary btn-sm" onclick="openModal('add-class-modal')">Add +</button>
+    </header>
+    <div id="timetable-content" class="overflow-scroll" style="padding-top:8px"></div>
+  </div>
+
+  <!-- ===== GRADES ===== -->
+  <div id="screen-grades" class="screen">
+    <header class="app-header">
+      <button class="btn btn-icon btn-ghost btn-icon-sm" onclick="navigate('profile')">←</button>
+      <h3>My Grades</h3>
+    </header>
+    <div id="grades-content" class="overflow-scroll"></div>
+  </div>
+
+  <!-- ===== FINANCE ===== -->
+  <div id="screen-finance" class="screen">
+    <header class="app-header">
+      <button class="btn btn-icon btn-ghost btn-icon-sm" onclick="navigate('profile')">←</button>
+      <h3>Student Finance</h3>
+    </header>
+    <div id="finance-content" class="overflow-scroll"></div>
+  </div>
+
+  <!-- ===== CITY GUIDE ===== -->
+  <div id="screen-guide" class="screen">
+    <header class="app-header">
+      <button class="btn btn-icon btn-ghost btn-icon-sm" onclick="navigate('profile')">←</button>
+      <h3>Campus Guide</h3>
+      <button class="btn btn-primary btn-sm" onclick="openModal('add-tip-modal')">Add Tip</button>
+    </header>
+    <div class="search-bar">
+      <div class="input-icon-wrap">
+        <span class="input-icon">🔍</span>
+        <input type="search" class="input" placeholder="Search places, tips...">
+      </div>
+    </div>
+    <div id="guide-list" class="overflow-scroll"></div>
+  </div>
+
+  <!-- ===== NOTIFICATIONS ===== -->
+  <div id="screen-notifs" class="screen">
+    <header class="app-header">
+      <button class="btn btn-icon btn-ghost btn-icon-sm" onclick="history.back()">←</button>
+      <h3>Notifications</h3>
+      <button class="btn btn-ghost btn-sm" onclick="document.querySelectorAll('.notif-item').forEach(el=>{el.classList.remove('unread');el.querySelector('.notif-dot')?.remove()});document.querySelectorAll('[data-screen=\'notifs\'] .nav-badge').forEach(b=>b.style.display='none')">Mark all read</button>
+    </header>
+    <div id="notifs-list" class="overflow-scroll"></div>
+  </div>
+
+  <!-- ===== MESSAGES ===== -->
+  <div id="screen-messages" class="screen">
+    <header class="app-header">
+      <button class="btn btn-icon btn-ghost btn-icon-sm" onclick="history.back()">←</button>
+      <h3>Messages</h3>
+      <button class="btn btn-icon btn-ghost">✏</button>
+    </header>
+    <div class="search-bar">
+      <div class="input-icon-wrap">
+        <span class="input-icon">🔍</span>
+        <input type="search" class="input" placeholder="Search conversations...">
+      </div>
+    </div>
+    <div id="messages-list" class="overflow-scroll"></div>
+
+    <!-- Chat View -->
+    <div id="chat-view" class="detail-view" style="display:flex;flex-direction:column" data-user-id="">
+      <div class="detail-header">
+        <button class="btn btn-icon btn-ghost btn-icon-sm" onclick="closeDetailView('chat-view')">←</button>
+        <div style="flex:1">
+          <div id="chat-user-name" style="font-weight:700;font-size:1rem"></div>
+          <div id="chat-user-info" class="text-xs text-muted"></div>
+        </div>
+        <button class="btn btn-icon btn-ghost btn-icon-sm" onclick="toast('Profile opened')">👤</button>
+      </div>
+      <div id="chat-messages" style="flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:4px"></div>
+      <div style="padding:12px 16px;border-top:1px solid var(--border);display:flex;gap:8px;background:var(--bg-glass);backdrop-filter:blur(20px)">
+        <input id="chat-input" type="text" class="input" placeholder="Type a message..." style="flex:1">
+        <button id="chat-send-btn" class="btn btn-primary btn-icon">➤</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== PROFILE ===== -->
+  <div id="screen-profile" class="screen">
+    <header class="app-header">
+      <div class="header-logo">KU<span>RA</span></div>
+      <div class="header-actions">
+        <button class="btn btn-icon btn-ghost" onclick="toast('Settings coming soon!')">⚙</button>
+      </div>
+    </header>
+    <div id="profile-main" class="overflow-scroll"></div>
+  </div>
+
+  <!-- ============================================================
+       BOTTOM NAVIGATION
+       ============================================================ -->
+  <nav class="bottom-nav">
+    <button class="nav-item active" data-screen="feed" onclick="navigate('feed')">
+      <span class="nav-icon">🏠</span>
+      <span class="nav-label">Feed</span>
+    </button>
+    <button class="nav-item" data-screen="explore" onclick="navigate('explore')">
+      <span class="nav-icon">🔭</span>
+      <span class="nav-label">Explore</span>
+    </button>
+    <button class="nav-item" data-screen="ask" onclick="navigate('ask')">
+      <span class="nav-icon">❓</span>
+      <span class="nav-label">Ask</span>
+    </button>
+    <button class="nav-item" data-screen="tribes" onclick="navigate('tribes')">
+      <span class="nav-icon">👥</span>
+      <span class="nav-label">Tribes</span>
+    </button>
+    <button class="nav-item" data-screen="market" onclick="navigate('market')">
+      <span class="nav-icon">🛒</span>
+      <span class="nav-label">Market</span>
+    </button>
+    <button class="nav-item" data-screen="opps" onclick="navigate('opps')">
+      <span class="nav-icon">🎯</span>
+      <span class="nav-label">Opps</span>
+    </button>
+    <button class="nav-item" data-screen="profile" onclick="navigate('profile')">
+      <span class="nav-icon">👤</span>
+      <span class="nav-label">Profile</span>
+    </button>
+  </nav>
+
+  <!-- ============================================================
+       MODALS
+       ============================================================ -->
+
+  <!-- Compose Post -->
+  <div id="compose-modal" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-handle"></div>
+      <div class="modal-header">
+        <h4>Create Post</h4>
+        <button class="btn btn-icon btn-ghost btn-icon-sm" onclick="closeModal('compose-modal')">✕</button>
+      </div>
+      <div class="modal-body">
+        <div style="display:flex;gap:12px;margin-bottom:12px">
+          <div class="avatar" style="background:var(--green-dim);color:var(--green)">AN</div>
+          <div>
+            <div style="font-weight:600">Amara Nakato</div>
+            <select class="input" style="margin-top:4px;padding:4px 8px;font-size:0.75rem;height:auto">
+              <option>🌍 Public</option>
+              <option>🏫 My University</option>
+              <option>🔒 Tribes Only</option>
+            </select>
+          </div>
+        </div>
+        <textarea id="post-textarea" class="input" rows="5" placeholder="What's happening on campus? Share news, ask questions, celebrate wins..."></textarea>
+        <div class="flex gap-8 mt-8 mb-16">
+          <button class="btn btn-ghost btn-sm" onclick="toast('Photo upload coming soon!')">📷 Photo</button>
+          <button class="btn btn-ghost btn-sm" onclick="toast('Poll feature coming soon!')">📊 Poll</button>
+          <button class="btn btn-ghost btn-sm" onclick="toast('Tag location?')">📍 Location</button>
+        </div>
+        <button class="btn btn-primary btn-full" onclick="submitPost()">Post to KURA</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Ask Question -->
+  <div id="ask-modal" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-handle"></div>
+      <div class="modal-header">
+        <h4>Ask a Question</h4>
+        <button class="btn btn-icon btn-ghost btn-icon-sm" onclick="closeModal('ask-modal')">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="input-group">
+          <label class="input-label">Subject</label>
+          <select class="input">
+            <option>Mathematics</option><option>Computer Science</option><option>Engineering</option>
+            <option>Medicine</option><option>Law</option><option>Business</option><option>Economics</option><option>Other</option>
+          </select>
+        </div>
+        <div class="input-group">
+          <label class="input-label">Question Title</label>
+          <input type="text" class="input" placeholder="Be specific and clear...">
+        </div>
+        <div class="input-group">
+          <label class="input-label">More Details (optional)</label>
+          <textarea class="input" rows="4" placeholder="Add context, what you've already tried, etc."></textarea>
+        </div>
+        <button class="btn btn-primary btn-full" onclick="closeModal('ask-modal');toast('Question posted! +20 points 🎉')">Post Question</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sell Item -->
+  <div id="sell-modal" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-handle"></div>
+      <div class="modal-header">
+        <h4>List Something</h4>
+        <button class="btn btn-icon btn-ghost btn-icon-sm" onclick="closeModal('sell-modal')">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="input-group">
+          <label class="input-label">Category</label>
+          <select class="input">
+            <option>📚 Textbook</option><option>📝 Notes</option><option>🛠 Equipment</option>
+            <option>🎓 Tutoring</option><option>🚗 Ride Share</option><option>Other</option>
+          </select>
+        </div>
+        <div class="input-group">
+          <label class="input-label">Title</label>
+          <input type="text" class="input" placeholder="e.g. Data Structures Textbook — Cormen 4th Ed">
+        </div>
+        <div class="input-group">
+          <label class="input-label">Price (UGX)</label>
+          <input type="number" class="input" placeholder="0 for free">
+        </div>
+        <div class="input-group">
+          <label class="input-label">Description</label>
+          <textarea class="input" rows="3" placeholder="Condition, what's included, etc."></textarea>
+        </div>
+        <button class="btn btn-primary btn-full" onclick="closeModal('sell-modal');toast('Listing posted! 🛒')">Post Listing</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Create Tribe -->
+  <div id="create-tribe-modal" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-handle"></div>
+      <div class="modal-header">
+        <h4>Create a Study Tribe</h4>
+        <button class="btn btn-icon btn-ghost btn-icon-sm" onclick="closeModal('create-tribe-modal')">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="input-group">
+          <label class="input-label">Tribe Name</label>
+          <input type="text" class="input" placeholder="e.g. Night Owls CS">
+        </div>
+        <div class="input-group">
+          <label class="input-label">Subject</label>
+          <select class="input">
+            <option>Computer Science</option><option>Engineering</option><option>Medicine</option>
+            <option>Law</option><option>Business</option><option>Mathematics</option><option>Other</option>
+          </select>
+        </div>
+        <div class="input-group">
+          <label class="input-label">Type</label>
+          <select class="input"><option>My University Only</option><option>Cross-University</option></select>
+        </div>
+        <div class="input-group">
+          <label class="input-label">Description</label>
+          <textarea class="input" rows="3" placeholder="What will your tribe focus on?"></textarea>
+        </div>
+        <button class="btn btn-primary btn-full" onclick="closeModal('create-tribe-modal');toast('Tribe created! Invite your friends 🎉')">Create Tribe</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Wall Post -->
+  <div id="wall-post-modal" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-handle"></div>
+      <div class="modal-header">
+        <h4>Share on The Wall</h4>
+        <button class="btn btn-icon btn-ghost btn-icon-sm" onclick="closeModal('wall-post-modal')">✕</button>
+      </div>
+      <div class="modal-body">
+        <div style="padding:10px;background:rgba(168,85,247,0.1);border-radius:var(--radius-sm);margin-bottom:14px;font-size:0.8125rem;color:var(--purple)">🛡 Your post will be anonymous by default. You choose what to share.</div>
+        <div class="input-group">
+          <label class="input-label">Category</label>
+          <select class="input">
+            <option>mental-health</option><option>campus-life</option><option>encouragement</option>
+            <option>academic</option><option>financial</option><option>general</option>
+          </select>
+        </div>
+        <div class="input-group">
+          <label class="input-label">Your Message</label>
+          <textarea class="input" rows="5" placeholder="Share what's on your mind. This is a safe space."></textarea>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px">
+          <input type="checkbox" id="wall-anon" checked style="accent-color:var(--green)">
+          <label for="wall-anon" style="font-size:0.875rem;color:var(--text-secondary)">Post anonymously</label>
+        </div>
+        <button class="btn btn-primary btn-full" onclick="closeModal('wall-post-modal');toast('Posted to The Wall 🤝')">Share</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Comment Modal -->
+  <div id="comment-modal" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-handle"></div>
+      <div class="modal-header">
+        <h4>Comments</h4>
+        <button class="btn btn-icon btn-ghost btn-icon-sm" onclick="closeModal('comment-modal')">✕</button>
+      </div>
+      <div class="modal-body">
+        <div id="comment-post-preview"></div>
+        <div class="flex gap-8">
+          <div class="avatar avatar-sm" style="background:var(--green-dim);color:var(--green)">AN</div>
+          <div style="flex:1">
+            <input type="text" class="input" placeholder="Write a comment...">
+          </div>
+          <button class="btn btn-primary btn-icon" onclick="toast('Comment posted!');closeModal('comment-modal')">➤</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quiz Modal -->
+  <div id="quiz-modal" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-handle"></div>
+      <div class="modal-header">
+        <h4>🏆 Arena Battle</h4>
+        <button class="btn btn-icon btn-ghost btn-icon-sm" onclick="closeModal('quiz-modal')">✕</button>
+      </div>
+      <div id="quiz-content"></div>
+    </div>
+  </div>
+
+  <!-- Add Grade Modal -->
+  <div id="add-grade-modal" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-handle"></div>
+      <div class="modal-header">
+        <h4>Add Grade</h4>
+        <button class="btn btn-icon btn-ghost btn-icon-sm" onclick="closeModal('add-grade-modal')">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="input-group">
+          <label class="input-label">Subject</label>
+          <input type="text" class="input" placeholder="Subject name">
+        </div>
+        <div class="input-group">
+          <label class="input-label">Score (%)</label>
+          <input type="number" class="input" placeholder="e.g. 78" min="0" max="100">
+        </div>
+        <div class="input-group">
+          <label class="input-label">Credit Units</label>
+          <select class="input"><option>1</option><option>2</option><option>3</option><option selected>4</option><option>5</option></select>
+        </div>
+        <button class="btn btn-primary btn-full" onclick="closeModal('add-grade-modal');toast('Grade added! 📊');navigate('grades')">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Expense Modal -->
+  <div id="add-expense-modal" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-handle"></div>
+      <div class="modal-header">
+        <h4>Log Expense</h4>
+        <button class="btn btn-icon btn-ghost btn-icon-sm" onclick="closeModal('add-expense-modal')">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="input-group">
+          <label class="input-label">Category</label>
+          <select class="input">
+            <option>🍽️ Food</option><option>🚕 Transport</option><option>✏️ Stationery</option>
+            <option>📶 Data/Internet</option><option>🏠 Rent</option><option>👕 Clothing</option><option>Other</option>
+          </select>
+        </div>
+        <div class="input-group">
+          <label class="input-label">Amount (UGX)</label>
+          <input type="number" class="input" placeholder="e.g. 15000">
+        </div>
+        <div class="input-group">
+          <label class="input-label">Note (optional)</label>
+          <input type="text" class="input" placeholder="e.g. Lunch at Wandegeya">
+        </div>
+        <button class="btn btn-primary btn-full" onclick="closeModal('add-expense-modal');toast('Expense logged! 💰')">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Edit Profile Modal -->
+  <div id="edit-profile-modal" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-handle"></div>
+      <div class="modal-header">
+        <h4>Edit Profile</h4>
+        <button class="btn btn-icon btn-ghost btn-icon-sm" onclick="closeModal('edit-profile-modal')">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="input-group">
+          <label class="input-label">Display Name</label>
+          <input type="text" class="input" value="Amara Nakato">
+        </div>
+        <div class="input-group">
+          <label class="input-label">Bio</label>
+          <textarea class="input" rows="3">CS student. Building things. Loves chess and East African tech scene.</textarea>
+        </div>
+        <div class="input-group">
+          <label class="input-label">Course</label>
+          <input type="text" class="input" value="Computer Science">
+        </div>
+        <button class="btn btn-primary btn-full" onclick="closeModal('edit-profile-modal');toast('Profile updated! ✅')">Save Changes</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Class Modal -->
+  <div id="add-class-modal" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-handle"></div>
+      <div class="modal-header">
+        <h4>Add Class</h4>
+        <button class="btn btn-icon btn-ghost btn-icon-sm" onclick="closeModal('add-class-modal')">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="input-group">
+          <label class="input-label">Subject</label>
+          <input type="text" class="input" placeholder="e.g. Data Structures">
+        </div>
+        <div class="input-group">
+          <label class="input-label">Day</label>
+          <select class="input">
+            <option>Monday</option><option>Tuesday</option><option>Wednesday</option>
+            <option>Thursday</option><option>Friday</option><option>Saturday</option>
+          </select>
+        </div>
+        <div class="input-group">
+          <label class="input-label">Time</label>
+          <input type="time" class="input">
+        </div>
+        <div class="input-group">
+          <label class="input-label">Location / Room</label>
+          <input type="text" class="input" placeholder="e.g. LH1, Lab 2">
+        </div>
+        <button class="btn btn-primary btn-full" onclick="closeModal('add-class-modal');toast('Class added to timetable! 📅');navigate('timetable')">Add Class</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Upload Paper Modal -->
+  <div id="upload-paper-modal" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-handle"></div>
+      <div class="modal-header">
+        <h4>Upload Past Paper</h4>
+        <button class="btn btn-icon btn-ghost btn-icon-sm" onclick="closeModal('upload-paper-modal')">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="input-group">
+          <label class="input-label">Subject</label>
+          <input type="text" class="input" placeholder="e.g. Linear Algebra">
+        </div>
+        <div class="input-group">
+          <label class="input-label">University</label>
+          <select class="input">
+            <option>Makerere University</option><option>Kyambogo University</option>
+            <option>University of Nairobi</option><option>University of Dar es Salaam</option><option>Other</option>
+          </select>
+        </div>
+        <div class="input-group">
+          <label class="input-label">Year</label>
+          <input type="number" class="input" placeholder="e.g. 2023">
+        </div>
+        <div style="border:2px dashed var(--border);border-radius:var(--radius);padding:24px;text-align:center;margin-bottom:16px;cursor:pointer" onclick="toast('File picker opening...')">
+          <div style="font-size:2rem;margin-bottom:8px">📄</div>
+          <div style="font-weight:600">Tap to upload PDF</div>
+          <div class="text-xs text-muted mt-4">PDF, max 10MB</div>
+        </div>
+        <button class="btn btn-primary btn-full" onclick="closeModal('upload-paper-modal');toast('Paper uploaded! +100 points 🎉')">Upload</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Deal Modal -->
+  <div id="add-deal-modal" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-handle"></div>
+      <div class="modal-header">
+        <h4>Add Student Deal</h4>
+        <button class="btn btn-icon btn-ghost btn-icon-sm" onclick="closeModal('add-deal-modal')">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="input-group">
+          <label class="input-label">Business Name</label>
+          <input type="text" class="input" placeholder="e.g. Cafe Java">
+        </div>
+        <div class="input-group">
+          <label class="input-label">Discount / Deal</label>
+          <input type="text" class="input" placeholder="e.g. 10% off with student ID">
+        </div>
+        <div class="input-group">
+          <label class="input-label">Location</label>
+          <input type="text" class="input" placeholder="e.g. Wandegeya, Kampala">
+        </div>
+        <button class="btn btn-primary btn-full" onclick="closeModal('add-deal-modal');toast('Deal added! Thanks for helping students save 💰')">Submit Deal</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Create Event Modal -->
+  <div id="create-event-modal" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-handle"></div>
+      <div class="modal-header">
+        <h4>Post an Event</h4>
+        <button class="btn btn-icon btn-ghost btn-icon-sm" onclick="closeModal('create-event-modal')">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="input-group">
+          <label class="input-label">Event Title</label>
+          <input type="text" class="input" placeholder="e.g. Campus Hackathon 2025">
+        </div>
+        <div class="input-group">
+          <label class="input-label">Date & Time</label>
+          <input type="datetime-local" class="input">
+        </div>
+        <div class="input-group">
+          <label class="input-label">Location</label>
+          <input type="text" class="input" placeholder="e.g. Makerere Innovation Hub">
+        </div>
+        <div class="input-group">
+          <label class="input-label">Description</label>
+          <textarea class="input" rows="3" placeholder="Tell students what to expect..."></textarea>
+        </div>
+        <button class="btn btn-primary btn-full" onclick="closeModal('create-event-modal');toast('Event posted! Students will see it 📅')">Post Event</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Tip Modal -->
+  <div id="add-tip-modal" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-handle"></div>
+      <div class="modal-header">
+        <h4>Add Campus Tip</h4>
+        <button class="btn btn-icon btn-ghost btn-icon-sm" onclick="closeModal('add-tip-modal')">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="input-group">
+          <label class="input-label">Category</label>
+          <select class="input">
+            <option>🍽️ Food</option><option>📚 Study</option><option>🚕 Transport</option><option>🏥 Health</option><option>💰 Money-saving</option><option>Other</option>
+          </select>
+        </div>
+        <div class="input-group">
+          <label class="input-label">Place / Tip Name</label>
+          <input type="text" class="input" placeholder="e.g. Wandegeya Market">
+        </div>
+        <div class="input-group">
+          <label class="input-label">Your Tip</label>
+          <textarea class="input" rows="3" placeholder="What do students need to know?"></textarea>
+        </div>
+        <button class="btn btn-primary btn-full" onclick="closeModal('add-tip-modal');toast('Tip added! Students will thank you 🙌')">Submit Tip</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MORE SCREENS accessible from Profile - quick nav links -->
+  <div style="display:none">
+    <button onclick="navigate('wall')">Wall</button>
+    <button onclick="navigate('events')">Events</button>
+    <button onclick="navigate('arena')">Arena</button>
+    <button onclick="navigate('deals')">Deals</button>
+    <button onclick="navigate('guide')">Guide</button>
+  </div>
+
+  <!-- ============================================================
+       TOAST CONTAINER
+       ============================================================ -->
+  <div id="toast-container" class="toast-container"></div>
+
+</div><!-- #app -->
+
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+
+</body>
+</html>
